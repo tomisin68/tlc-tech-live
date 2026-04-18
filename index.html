@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaunchPad — Build. Grow. Thrive.</title>
+  <meta name="description" content="LaunchPad is a product-based and storytelling platform showcasing products, growth stories, and member achievements.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚀</div>
+      Launch<span>Pad</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="stories.html">Stories</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="apply.html">Apply</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+      <a href="apply.html" class="btn btn-primary btn-sm">Apply Now</a>
+    </div>
+    <button class="nav-burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav class="nav-mobile" aria-label="Mobile navigation">
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="stories.html">Stories</a>
+  <a href="about.html">About</a>
+  <a href="apply.html">Apply</a>
+  <a href="login.html" style="color:var(--red)">Sign In →</a>
+</nav>
+
+<!-- HERO -->
+<section id="home-hero" aria-labelledby="hero-title">
+  <div class="hero-bg-grid" aria-hidden="true"></div>
+  <div class="hero-bg-glow"  aria-hidden="true"></div>
+  <div class="hero-bg-glow-2" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <!-- Left -->
+      <div>
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          Nigeria's #1 Product Growth Platform
+        </div>
+        <h1 class="hero-title" id="hero-title">
+          Build Products.<br>
+          Tell Your <span class="underline-red">Story</span>.<br>
+          <span class="accent">Scale Fast.</span>
+        </h1>
+        <p class="hero-desc">
+          LaunchPad is more than a platform — it's a complete ecosystem that funds your ideas, tracks your growth, and showcases your wins to the world.
+        </p>
+        <div class="hero-actions">
+          <a href="apply.html" class="btn btn-primary btn-lg">
+            🚀 Apply Now — It's Free
+          </a>
+          <a href="stories.html" class="btn btn-secondary btn-lg">
+            View Success Stories
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-avatars">
+            <div class="avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="Member"></div>
+            <div class="avatar"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&q=80" alt="Member"></div>
+            <div class="avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt="Member"></div>
+            <div class="avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="Member"></div>
+          </div>
+          <div class="hero-trust-text">
+            <strong>120+ members</strong> growing their businesses
+          </div>
+        </div>
+      </div>
+
+      <!-- Right visual -->
+      <div class="hero-visual">
+        <img class="hero-main-img"
+          src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=80"
+          alt="Team collaborating at LaunchPad">
+
+        <div class="hero-card-float card-1">
+          <div class="float-icon">💰</div>
+          <div class="float-stat">₦4.2M+</div>
+          <div class="float-label">Funds Distributed</div>
+        </div>
+
+        <div class="hero-card-float card-2">
+          <div class="float-icon">📈</div>
+          <div class="float-stat">+540%</div>
+          <div class="float-label">Avg. Revenue Growth</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE TICKER -->
+<div class="marquee-section" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">🚀 Products Built <span class="marquee-dot"></span></span>
+    <span class="marquee-item">💡 Ideas Funded <span class="marquee-dot"></span></span>
+    <span class="marquee-item">📈 Revenue Tracked <span class="marquee-dot"></span></span>
+    <span class="marquee-item">🏆 Stories Told <span class="marquee-dot"></span></span>
+    <span class="marquee-item">🔐 Funds Secured <span class="marquee-dot"></span></span>
+    <span class="marquee-item">⚡ Growth Measured <span class="marquee-dot"></span></span>
+    <span class="marquee-item">🌍 Nigeria First <span class="marquee-dot"></span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">🚀 Products Built <span class="marquee-dot"></span></span>
+    <span class="marquee-item">💡 Ideas Funded <span class="marquee-dot"></span></span>
+    <span class="marquee-item">📈 Revenue Tracked <span class="marquee-dot"></span></span>
+    <span class="marquee-item">🏆 Stories Told <span class="marquee-dot"></span></span>
+    <span class="marquee-item">🔐 Funds Secured <span class="marquee-dot"></span></span>
+    <span class="marquee-item">⚡ Growth Measured <span class="marquee-dot"></span></span>
+    <span class="marquee-item">🌍 Nigeria First <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats-section" aria-label="Platform statistics">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item animate-on-scroll">
+        <div class="stat-number"><span data-counter data-target="120" data-suffix="+">0</span></div>
+        <div class="stat-label">Active Members</div>
+      </div>
+      <div class="stat-item animate-on-scroll animate-delay-1">
+        <div class="stat-number">₦<span data-counter data-target="4" data-suffix="M+">0</span></div>
+        <div class="stat-label">Funds Distributed</div>
+      </div>
+      <div class="stat-item animate-on-scroll animate-delay-2">
+        <div class="stat-number"><span data-counter data-target="48" data-suffix="+">0</span></div>
+        <div class="stat-label">Products Launched</div>
+      </div>
+      <div class="stat-item animate-on-scroll animate-delay-3">
+        <div class="stat-number"><span data-counter data-target="95" data-suffix="%">0</span></div>
+        <div class="stat-label">Success Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section bg-white" aria-labelledby="products-heading">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-label">Our Ecosystem</div>
+      <h2 class="section-title" id="products-heading">Featured Products</h2>
+      <p class="section-subtitle">Real products built by real members. Every product on this platform was created inside LaunchPad.</p>
+    </div>
+
+    <div class="product-grid">
+      <!-- Product 1 -->
+      <div class="card product-card animate-on-scroll">
+        <div class="product-card-img-wrap">
+          <img class="product-card-img" src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80" alt="TaskFlow Pro" loading="lazy">
+          <div class="product-status"><span class="badge badge-green">✓ Available</span></div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-creator">
+            <img class="creator-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="David">
+            <span class="creator-name">by David Okafor</span>
+            <span class="badge badge-gray" style="margin-left:auto">SaaS</span>
+          </div>
+          <div class="product-name">TaskFlow Pro</div>
+          <p class="product-desc">AI-powered project management tool for growing Nigerian teams. Track milestones, boost productivity.</p>
+          <div class="product-footer">
+            <div class="product-price">₦15,000/mo</div>
+            <div style="font-size:.82rem;color:#F59E0B">★ 4.8 <span style="color:var(--gray-300)">(124)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="card product-card animate-on-scroll animate-delay-1">
+        <div class="product-card-img-wrap">
+          <img class="product-card-img" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80" alt="BrandKit AI" loading="lazy">
+          <div class="product-status"><span class="badge badge-green">✓ Available</span></div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-creator">
+            <img class="creator-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&q=80" alt="Amara">
+            <span class="creator-name">by Amara Nwosu</span>
+            <span class="badge badge-gray" style="margin-left:auto">Design</span>
+          </div>
+          <div class="product-name">BrandKit AI</div>
+          <p class="product-desc">Generate complete brand identities in minutes — logos, colors, typography, and full guidelines.</p>
+          <div class="product-footer">
+            <div class="product-price">₦8,500/mo</div>
+            <div style="font-size:.82rem;color:#F59E0B">★ 4.6 <span style="color:var(--gray-300)">(89)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="card product-card animate-on-scroll animate-delay-2">
+        <div class="product-card-img-wrap">
+          <img class="product-card-img" src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&q=80" alt="EduLaunch LMS" loading="lazy">
+          <div class="product-status"><span class="badge badge-green">✓ Available</span></div>
+        </div>
+        <div class="product-card-body">
+          <div class="product-creator">
+            <img class="creator-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="Fatima">
+            <span class="creator-name">by Fatima Al-Hassan</span>
+            <span class="badge badge-gray" style="margin-left:auto">EdTech</span>
+          </div>
+          <div class="product-name">EduLaunch LMS</div>
+          <p class="product-desc">Host and sell online courses with zero technical knowledge. Built-in payments, certificates, and community.</p>
+          <div class="product-footer">
+            <div class="product-price product-price-free">Free + Commission</div>
+            <div style="font-size:.82rem;color:#F59E0B">★ 4.5 <span style="color:var(--gray-300)">(203)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:44px" class="animate-on-scroll">
+      <a href="products.html" class="btn btn-outline-red btn-lg">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS STORIES -->
+<section class="section section-dark" aria-labelledby="stories-heading">
+  <div class="container">
+    <div class="section-header center animate-on-scroll">
+      <div class="section-label">Real People. Real Growth.</div>
+      <h2 class="section-title light" id="stories-heading">Success Stories</h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,.55);margin:12px auto 0">
+        These aren't influencers. They're regular people who committed to the process and transformed their lives.
+      </p>
+    </div>
+
+    <div class="testimonials-grid">
+      <!-- Story 1 -->
+      <div class="testimonial-card animate-on-scroll">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"LaunchPad didn't just fund me — they gave me a roadmap. I went from designing logos for clients to building my own SaaS product. The structured support changed everything."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="David Okafor">
+          <div>
+            <div class="testimonial-name">David Okafor</div>
+            <div class="testimonial-role">SaaS Founder · ₦280k/month</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story 2 -->
+      <div class="testimonial-card animate-on-scroll animate-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I graduated with no job and no direction. Within 8 months in LaunchPad, I have two live products and a growing customer base. This is real, not hype."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&q=80" alt="Amara Nwosu">
+          <div>
+            <div class="testimonial-name">Amara Nwosu</div>
+            <div class="testimonial-role">Tech Founder · ₦120k/month</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story 3 -->
+      <div class="testimonial-card animate-on-scroll animate-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I had a government job and a side hustle going nowhere. LaunchPad helped me take the leap. The structured funding made the transition possible without financial stress."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Chidi Eze">
+          <div>
+            <div class="testimonial-name">Chidi Eze</div>
+            <div class="testimonial-role">Digital Entrepreneur · ₦190k/month</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:44px" class="animate-on-scroll">
+      <a href="stories.html" class="btn btn-primary btn-lg">Read Full Stories →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" aria-labelledby="how-heading">
+  <div class="container">
+    <div class="section-header center animate-on-scroll">
+      <div class="section-label">The Process</div>
+      <h2 class="section-title" id="how-heading">How LaunchPad Works</h2>
+      <p class="section-subtitle">A structured, transparent, no-nonsense system designed for results.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px">
+      <div class="card value-card animate-on-scroll">
+        <div class="value-icon">📋</div>
+        <div class="value-title">1. Apply</div>
+        <p class="value-text">Submit your application with your skills, background, and goals. Our team reviews every application carefully.</p>
+      </div>
+      <div class="card value-card animate-on-scroll animate-delay-1">
+        <div class="value-icon">✅</div>
+        <div class="value-title">2. Get Accepted</div>
+        <p class="value-text">Approved members receive a onboarding session, a growth plan, and access to the full LaunchPad ecosystem.</p>
+      </div>
+      <div class="card value-card animate-on-scroll animate-delay-2">
+        <div class="value-icon">💰</div>
+        <div class="value-title">3. Receive Funding</div>
+        <p class="value-text">Funding is released in stages — each stage requires proof of progress. Transparent, fair, and results-based.</p>
+      </div>
+      <div class="card value-card animate-on-scroll animate-delay-3">
+        <div class="value-icon">🚀</div>
+        <div class="value-title">4. Build & Grow</div>
+        <p class="value-text">Launch your product, grow your revenue, and tell your story. Your win becomes inspiration for the next generation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT TEASER -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="mission-block animate-on-scroll">
+      <div>
+        <div class="section-label" style="color:var(--red-light)">Our Mission</div>
+        <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;color:var(--white);line-height:1.2;margin-bottom:20px">
+          Building the next generation of Nigerian product creators
+        </h2>
+        <p style="color:rgba(255,255,255,.6);font-size:.95rem;line-height:1.75;margin-bottom:28px">
+          We believe every talented Nigerian with a great idea deserves a platform, funding, and community. LaunchPad bridges the gap between potential and execution.
+        </p>
+        <div style="display:flex;gap:32px;flex-wrap:wrap;margin-bottom:32px">
+          <div>
+            <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;color:var(--white)">2019</div>
+            <div style="font-size:.8rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em">Founded</div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;color:var(--white)">120+</div>
+            <div style="font-size:.8rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em">Members</div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;color:var(--white)">48+</div>
+            <div style="font-size:.8rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em">Products</div>
+          </div>
+        </div>
+        <a href="about.html" class="btn btn-primary">Learn Our Story →</a>
+      </div>
+      <div>
+        <img class="mission-img" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=900&q=80" alt="LaunchPad team" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-sm" style="background:var(--off-white)">
+  <div class="container">
+    <div class="cta-banner animate-on-scroll">
+      <div>
+        <h2>Ready to build something great?</h2>
+        <p>Join over 120 members who are building products, growing revenue, and changing their lives with LaunchPad.</p>
+      </div>
+      <div class="cta-banner-actions">
+        <a href="apply.html" class="btn btn-dark btn-lg">Apply Now →</a>
+        <a href="stories.html" class="btn btn-secondary btn-lg">See Stories</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">🚀 Launch<span>Pad</span></div>
+        <p class="footer-desc">Nigeria's premier product-based growth platform. We fund ideas, build products, and celebrate real stories of transformation.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-link" aria-label="Instagram">📸</a>
+          <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-link" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Platform</div>
+        <a href="products.html">Products</a>
+        <a href="stories.html">Stories</a>
+        <a href="about.html">About</a>
+        <a href="apply.html">Apply</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Members</div>
+        <a href="login.html">Member Login</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="apply.html">Join Now</a>
+        <a href="#">Fund System</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <a href="#">hello@launchpad.ng</a>
+        <a href="#">Lagos, Nigeria</a>
+        <a href="#">+234 800 000 0000</a>
+        <a href="#">Support Portal</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 LaunchPad. All rights reserved.</span>
+      <div style="display:flex;gap:20px">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

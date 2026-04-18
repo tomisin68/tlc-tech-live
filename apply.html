@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply — LaunchPad</title>
+  <meta name="description" content="Apply to join LaunchPad and get funded to build your product.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🚀</div>Launch<span>Pad</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="stories.html">Stories</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="apply.html" class="active">Apply</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+      <a href="apply.html" class="btn btn-primary btn-sm">Apply Now</a>
+    </div>
+    <button class="nav-burger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav-mobile">
+  <a href="index.html">Home</a><a href="products.html">Products</a>
+  <a href="stories.html">Stories</a><a href="about.html">About</a>
+  <a href="apply.html">Apply</a><a href="login.html" style="color:var(--red)">Sign In →</a>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero" style="min-height:320px">
+  <div class="container">
+    <div class="page-hero-tag">📋 Join the Platform</div>
+    <h1>Apply to <span style="color:var(--red)">LaunchPad</span></h1>
+    <p>One application. Zero cost. Potential access to funding, mentorship, community, and a platform to build your dream product.</p>
+  </div>
+</section>
+
+<!-- APPLY FORM SECTION -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="apply-layout">
+
+      <!-- Sidebar -->
+      <div class="apply-sidebar animate-on-scroll">
+        <h3>What You Get</h3>
+        <p>Accepted members receive full access to the LaunchPad ecosystem.</p>
+
+        <div class="apply-perk">
+          <div class="apply-perk-icon">💰</div>
+          <div>
+            <div class="apply-perk-title">Staged Funding</div>
+            <div class="apply-perk-text">Up to ₦50,000 in staged funding, released as you hit milestones.</div>
+          </div>
+        </div>
+        <div class="apply-perk">
+          <div class="apply-perk-icon">🧑‍🏫</div>
+          <div>
+            <div class="apply-perk-title">Mentorship</div>
+            <div class="apply-perk-text">One-on-one guidance from experienced product builders and entrepreneurs.</div>
+          </div>
+        </div>
+        <div class="apply-perk">
+          <div class="apply-perk-icon">🌐</div>
+          <div>
+            <div class="apply-perk-title">Product Showcase</div>
+            <div class="apply-perk-text">Your product featured on the LaunchPad platform, visible to thousands of potential customers.</div>
+          </div>
+        </div>
+        <div class="apply-perk">
+          <div class="apply-perk-icon">🏆</div>
+          <div>
+            <div class="apply-perk-title">Story Feature</div>
+            <div class="apply-perk-text">Your success story published on our platform as social proof and inspiration.</div>
+          </div>
+        </div>
+        <div class="apply-perk">
+          <div class="apply-perk-icon">🤝</div>
+          <div>
+            <div class="apply-perk-title">Member Community</div>
+            <div class="apply-perk-text">Private access to a network of builders, founders, and collaborators.</div>
+          </div>
+        </div>
+        <div class="apply-perk">
+          <div class="apply-perk-icon">📊</div>
+          <div>
+            <div class="apply-perk-title">Personal Dashboard</div>
+            <div class="apply-perk-text">Track your progress, revenue, skills, and funding — all in one place.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:28px;padding:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md)">
+          <div style="font-size:.8rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Response Time</div>
+          <div style="color:white;font-weight:600">⏱ 3 Business Days</div>
+          <div style="font-size:.8rem;color:rgba(255,255,255,.4);margin-top:4px">We review every application personally.</div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div id="apply-form-wrap" class="apply-form-wrap animate-on-scroll animate-delay-1">
+        <div class="apply-form-title">Start Your Application</div>
+        <div class="apply-form-sub">Takes less than 5 minutes. No fluff, just what we need to know about you.</div>
+
+        <form id="apply-form" novalidate>
+          <!-- Personal Info -->
+          <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-400);margin-bottom:16px;border-bottom:1px solid var(--gray-100);padding-bottom:10px">
+            01 — Personal Information
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="name">Full Name <span style="color:var(--red)">*</span></label>
+              <input class="form-control" type="text" id="name" name="name" placeholder="e.g. Amara Nwosu" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address <span style="color:var(--red)">*</span></label>
+              <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number <span style="color:var(--red)">*</span></label>
+              <input class="form-control" type="tel" id="phone" name="phone" placeholder="+234 800 000 0000" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="location">Location</label>
+              <input class="form-control" type="text" id="location" name="location" placeholder="City, State">
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-400);margin-bottom:16px;border-bottom:1px solid var(--gray-100);padding-bottom:10px;margin-top:8px">
+            02 — Skills & Background
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="skill">Primary Skill <span style="color:var(--red)">*</span></label>
+              <select class="form-control" id="skill" name="skill" required>
+                <option value="" disabled selected>Select your skill</option>
+                <option>Web Development</option>
+                <option>Mobile Development</option>
+                <option>UI/UX Design</option>
+                <option>Product Management</option>
+                <option>Digital Marketing</option>
+                <option>Content Creation</option>
+                <option>Data Analysis</option>
+                <option>Business Development</option>
+                <option>Video Production</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="experience">Years of Experience <span style="color:var(--red)">*</span></label>
+              <select class="form-control" id="experience" name="experience" required>
+                <option value="" disabled selected>Select experience</option>
+                <option>Less than 1 year</option>
+                <option>1 year</option>
+                <option>2 years</option>
+                <option>3 years</option>
+                <option>4+ years</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="current_work">What are you currently doing? <span style="color:var(--red)">*</span></label>
+            <input class="form-control" type="text" id="current_work" name="current_work" placeholder="e.g. Freelancing, student, employed at…" required>
+          </div>
+
+          <!-- Product Idea -->
+          <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-400);margin-bottom:16px;border-bottom:1px solid var(--gray-100);padding-bottom:10px;margin-top:8px">
+            03 — Your Product Idea
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="idea_name">Product / Business Name (if any)</label>
+            <input class="form-control" type="text" id="idea_name" name="idea_name" placeholder="e.g. TaskFlow App">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="idea_desc">Describe your idea <span style="color:var(--red)">*</span></label>
+            <textarea class="form-control" id="idea_desc" name="idea_desc" placeholder="What problem does your product solve? Who is it for? What stage are you at?" required></textarea>
+            <div class="form-hint">Be honest — we value clarity over polish.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="goal">What do you want to achieve in 6 months? <span style="color:var(--red)">*</span></label>
+            <textarea class="form-control" id="goal" name="goal" style="min-height:90px" placeholder="Be specific. Numbers, products, revenue…" required></textarea>
+          </div>
+
+          <!-- Why LaunchPad -->
+          <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-400);margin-bottom:16px;border-bottom:1px solid var(--gray-100);padding-bottom:10px;margin-top:8px">
+            04 — Why LaunchPad?
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="why">Why are you applying to LaunchPad? <span style="color:var(--red)">*</span></label>
+            <textarea class="form-control" id="why" name="why" style="min-height:100px" placeholder="Tell us honestly why you're here and what's been stopping you…" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="referral">How did you hear about us?</label>
+            <select class="form-control" id="referral" name="referral">
+              <option value="" disabled selected>Select</option>
+              <option>Twitter / X</option>
+              <option>Instagram</option>
+              <option>Friend / Word of mouth</option>
+              <option>Google Search</option>
+              <option>WhatsApp</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <!-- Commitment -->
+          <div style="background:var(--gray-50);border:1px solid var(--gray-100);border-radius:var(--r-md);padding:18px 20px;margin-bottom:24px">
+            <label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer">
+              <input type="checkbox" name="commitment" required style="margin-top:3px;accent-color:var(--red)">
+              <span style="font-size:.88rem;color:var(--gray-700);line-height:1.6">
+                I understand that LaunchPad requires consistent progress, regular updates, and proof of work. I am committed to meeting milestones and engaging genuinely with the program. <span style="color:var(--red)">*</span>
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%">
+            🚀 Submit Application
+          </button>
+          <p style="font-size:.8rem;color:var(--gray-400);text-align:center;margin-top:14px">
+            By applying you agree to our <a href="#" style="color:var(--red)">Terms</a> and <a href="#" style="color:var(--red)">Privacy Policy</a>
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header center animate-on-scroll">
+      <div class="section-label" style="color:var(--red-light)">Questions</div>
+      <h2 class="section-title light">Frequently Asked</h2>
+    </div>
+    <div style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:14px">
+      <details class="animate-on-scroll" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);padding:20px 24px;cursor:pointer">
+        <summary style="font-weight:600;color:white;font-size:.97rem;list-style:none;display:flex;justify-content:space-between">
+          Is there a cost to apply? <span style="color:var(--red)">+</span>
+        </summary>
+        <p style="color:rgba(255,255,255,.55);font-size:.88rem;margin-top:14px;line-height:1.7">No. Applying to LaunchPad is completely free. If you are accepted, there are no fees. LaunchPad is funded by revenue sharing arrangements with members.</p>
+      </details>
+      <details class="animate-on-scroll animate-delay-1" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);padding:20px 24px;cursor:pointer">
+        <summary style="font-weight:600;color:white;font-size:.97rem;list-style:none;display:flex;justify-content:space-between">
+          How long does the review take? <span style="color:var(--red)">+</span>
+        </summary>
+        <p style="color:rgba(255,255,255,.55);font-size:.88rem;margin-top:14px;line-height:1.7">We review every application within 3 business days and respond via the email you provided. During high application periods it may take up to 5 days.</p>
+      </details>
+      <details class="animate-on-scroll animate-delay-2" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);padding:20px 24px;cursor:pointer">
+        <summary style="font-weight:600;color:white;font-size:.97rem;list-style:none;display:flex;justify-content:space-between">
+          Do I need a finished product to apply? <span style="color:var(--red)">+</span>
+        </summary>
+        <p style="color:rgba(255,255,255,.55);font-size:.88rem;margin-top:14px;line-height:1.7">Not at all. We accept members at all stages — from idea to MVP to launched product. What matters most is your commitment to building and your coachability.</p>
+      </details>
+      <details class="animate-on-scroll animate-delay-3" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);padding:20px 24px;cursor:pointer">
+        <summary style="font-weight:600;color:white;font-size:.97rem;list-style:none;display:flex;justify-content:space-between">
+          How is the funding released? <span style="color:var(--red)">+</span>
+        </summary>
+        <p style="color:rgba(255,255,255,.55);font-size:.88rem;margin-top:14px;line-height:1.7">Funding is released in stages (typically 3). Each stage requires proof of the previous milestone. Stage 1 is released after onboarding, Stage 2 after MVP completion, Stage 3 after first revenue.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">🚀 Launch<span>Pad</span></div>
+        <p class="footer-desc">Nigeria's premier product-based growth platform.</p>
+      </div>
+      <div class="footer-col"><div class="footer-col-title">Platform</div><a href="products.html">Products</a><a href="stories.html">Stories</a><a href="about.html">About</a><a href="apply.html">Apply</a></div>
+      <div class="footer-col"><div class="footer-col-title">Members</div><a href="login.html">Login</a><a href="dashboard.html">Dashboard</a></div>
+      <div class="footer-col"><div class="footer-col-title">Contact</div><a href="#">hello@launchpad.ng</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 LaunchPad. All rights reserved.</span></div>
+  </div>
+</footer>
+
+<div class="toast-container"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

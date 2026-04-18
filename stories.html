@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Success Stories — LaunchPad</title>
+  <meta name="description" content="Real stories of growth and transformation from LaunchPad members.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <style>
+    .stories-hero-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: .12; pointer-events: none;
+    }
+    .story-full-card {
+      background: var(--white); border-radius: var(--r-xl);
+      box-shadow: var(--shadow-md); overflow: hidden;
+      border: 1px solid var(--gray-100); margin-bottom: 40px;
+    }
+    .story-full-header {
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 300px;
+    }
+    .story-full-img { object-fit: cover; width: 100%; height: 100%; display: block; }
+    .story-full-left {
+      padding: 40px; background: var(--grad-dark);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .story-full-body { padding: 36px; }
+    .story-number {
+      font-family: var(--font-display); font-size: 5rem; font-weight: 900;
+      color: rgba(232,25,44,.08); line-height: 1; margin-bottom: -20px;
+      display: block;
+    }
+    .story-pull-quote {
+      font-size: 1.15rem; line-height: 1.7; color: var(--gray-700);
+      font-style: italic; border-left: 4px solid var(--red);
+      padding-left: 20px; margin: 20px 0;
+    }
+    .story-proof-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 24px;
+    }
+    .story-proof-img { border-radius: var(--r-md); aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+    @media (max-width: 768px) {
+      .story-full-header { grid-template-columns: 1fr; }
+      .story-full-img { max-height: 240px; }
+      .story-proof-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🚀</div>Launch<span>Pad</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="stories.html" class="active">Stories</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="apply.html">Apply</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+      <a href="apply.html" class="btn btn-primary btn-sm">Apply Now</a>
+    </div>
+    <button class="nav-burger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav-mobile">
+  <a href="index.html">Home</a><a href="products.html">Products</a>
+  <a href="stories.html">Stories</a><a href="about.html">About</a>
+  <a href="apply.html">Apply</a><a href="login.html" style="color:var(--red)">Sign In →</a>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero" style="min-height:420px;overflow:hidden">
+  <img class="stories-hero-img" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1400&q=60" alt="" aria-hidden="true">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="page-hero-tag">🏆 Real Results</div>
+    <h1>Stories That <span style="color:var(--red)">Inspire</span></h1>
+    <p>These are not exaggerated claims. Every number, every story — verified and real. See what focused execution with the right support can do.</p>
+    <div style="display:flex;gap:32px;flex-wrap:wrap;margin-top:32px">
+      <div>
+        <div style="font-family:var(--font-display);font-size:2rem;font-weight:900;color:white">₦4.2M+</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em">Total Revenue Generated</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:2rem;font-weight:900;color:white">120+</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em">Lives Transformed</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:2rem;font-weight:900;color:white">540%</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em">Avg. Growth Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED STORY CARDS (JS populated) -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-label">Member Stories</div>
+      <h2 class="section-title">Before &amp; After</h2>
+      <p class="section-subtitle">Real transformations, tracked with real numbers.</p>
+    </div>
+    <div id="stories-grid" class="story-grid"></div>
+  </div>
+</section>
+
+<!-- DETAILED FEATURE STORIES -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <div class="section-label" style="color:var(--red-light)">Deep Dives</div>
+      <h2 class="section-title light">Full Story Features</h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,.5)">The whole journey — from doubt to breakthrough.</p>
+    </div>
+
+    <!-- Story 1 Feature -->
+    <div class="story-full-card animate-on-scroll">
+      <div class="story-full-header">
+        <div class="story-full-left">
+          <span class="story-number">01</span>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80" alt="David" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid rgba(232,25,44,.5)">
+            <div>
+              <div style="font-family:var(--font-display);font-weight:700;color:white;font-size:1.1rem">David Okafor</div>
+              <div style="font-size:.82rem;color:rgba(255,255,255,.45)">Product Designer → SaaS Founder</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div style="background:rgba(255,255,255,.06);border-radius:var(--r-md);padding:16px;text-align:center">
+              <div style="font-size:.72rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Before</div>
+              <div style="font-weight:700;color:white;font-size:.95rem">₦30k/mo freelancer</div>
+            </div>
+            <div style="background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);border-radius:var(--r-md);padding:16px;text-align:center">
+              <div style="font-size:.72rem;color:#10B981;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">After</div>
+              <div style="font-weight:700;color:white;font-size:.95rem">₦280k/mo founder</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px">
+            <div style="text-align:center">
+              <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:white">5</div>
+              <div style="font-size:.72rem;color:rgba(255,255,255,.4);text-transform:uppercase">Projects</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:var(--red)">+833%</div>
+              <div style="font-size:.72rem;color:rgba(255,255,255,.4);text-transform:uppercase">Growth</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:white">8</div>
+              <div style="font-size:.72rem;color:rgba(255,255,255,.4);text-transform:uppercase">Skills</div>
+            </div>
+          </div>
+        </div>
+        <img class="story-full-img" src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=900&q=80" alt="David working">
+      </div>
+      <div class="story-full-body">
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--gray-900);margin-bottom:16px">From Logo Designer to SaaS Founder in 14 Months</h3>
+        <p style="color:var(--gray-600);font-size:.93rem;line-height:1.8;margin-bottom:16px">
+          David came to LaunchPad with 3 years of freelance design experience and a simple goal: stop trading time for money. He had tried building products twice before, both times stopping at the "I need money to continue" wall.
+        </p>
+        <blockquote class="story-pull-quote">
+          "The fund system was the game-changer. I knew exactly what I needed to do to unlock each stage. It kept me accountable. I couldn't lie to myself anymore."
+        </blockquote>
+        <p style="color:var(--gray-600);font-size:.93rem;line-height:1.8;margin-bottom:20px">
+          Within his first 60 days, David completed his LaunchPad onboarding, submitted his MVP plan, and received Stage 1 funding of ₦20,000. He built TaskFlow Pro in 4 months, launched to his first 10 paying customers, and hit Stage 2 milestone in month 6. Today, TaskFlow Pro has 124 active subscribers and generates over ₦280,000 per month.
+        </p>
+        <div class="story-proof-grid">
+          <img class="story-proof-img" src="https://images.unsplash.com/photo-1542744094-3a31f272c490?w=400&q=80" alt="David's workspace">
+          <img class="story-proof-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80" alt="Product dashboard">
+          <img class="story-proof-img" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&q=80" alt="Team growth">
+        </div>
+      </div>
+    </div>
+
+    <!-- Story 2 Feature -->
+    <div class="story-full-card animate-on-scroll animate-delay-1">
+      <div class="story-full-header" style="direction:rtl">
+        <div class="story-full-left" style="direction:ltr">
+          <span class="story-number">02</span>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&q=80" alt="Amara" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid rgba(232,25,44,.5)">
+            <div>
+              <div style="font-family:var(--font-display);font-weight:700;color:white;font-size:1.1rem">Amara Nwosu</div>
+              <div style="font-size:.82rem;color:rgba(255,255,255,.45)">CS Graduate → Tech Founder</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div style="background:rgba(255,255,255,.06);border-radius:var(--r-md);padding:16px;text-align:center">
+              <div style="font-size:.72rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Before</div>
+              <div style="font-weight:700;color:white;font-size:.95rem">Unemployed graduate</div>
+            </div>
+            <div style="background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);border-radius:var(--r-md);padding:16px;text-align:center">
+              <div style="font-size:.72rem;color:#10B981;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">After</div>
+              <div style="font-weight:700;color:white;font-size:.95rem">2 products, ₦120k/mo</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px">
+            <div style="text-align:center">
+              <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:white">3</div>
+              <div style="font-size:.72rem;color:rgba(255,255,255,.4);text-transform:uppercase">Projects</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:var(--red)">∞</div>
+              <div style="font-size:.72rem;color:rgba(255,255,255,.4);text-transform:uppercase">Growth</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:white">5</div>
+              <div style="font-size:.72rem;color:rgba(255,255,255,.4);text-transform:uppercase">Skills</div>
+            </div>
+          </div>
+        </div>
+        <img class="story-full-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=80" alt="Amara working" style="direction:ltr">
+      </div>
+      <div class="story-full-body">
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--gray-900);margin-bottom:16px">From Unemployed Graduate to Running Two Tech Products</h3>
+        <p style="color:var(--gray-600);font-size:.93rem;line-height:1.8;margin-bottom:16px">
+          Amara graduated from university with a Computer Science degree and spent 7 months job hunting. She found LaunchPad through a friend, applied, and was accepted. 8 months later, she has two live products generating steady monthly revenue.
+        </p>
+        <blockquote class="story-pull-quote">
+          "I graduated thinking I needed a job. LaunchPad taught me I needed to build. The difference is everything."
+        </blockquote>
+        <p style="color:var(--gray-600);font-size:.93rem;line-height:1.8;">
+          Her flagship product, BrandKit AI, went from concept to first paying customer in 95 days. She used Stage 1 funds for cloud credits, Stage 2 for marketing, and is now requesting Stage 3 to hire her first employee. Her LocalMart Connect marketplace is in active development and already has 40+ vendors pre-registered.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-sm bg-white">
+  <div class="container">
+    <div class="cta-banner animate-on-scroll">
+      <div>
+        <h2>Your story could be next.</h2>
+        <p>Apply to LaunchPad today. We're looking for committed people, not perfect people.</p>
+      </div>
+      <div class="cta-banner-actions">
+        <a href="apply.html" class="btn btn-dark btn-lg">Start Your Journey →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">🚀 Launch<span>Pad</span></div>
+        <p class="footer-desc">Nigeria's premier product-based growth platform.</p>
+      </div>
+      <div class="footer-col"><div class="footer-col-title">Platform</div><a href="products.html">Products</a><a href="stories.html">Stories</a><a href="about.html">About</a><a href="apply.html">Apply</a></div>
+      <div class="footer-col"><div class="footer-col-title">Members</div><a href="login.html">Login</a><a href="dashboard.html">Dashboard</a></div>
+      <div class="footer-col"><div class="footer-col-title">Contact</div><a href="#">hello@launchpad.ng</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 LaunchPad. All rights reserved.</span></div>
+  </div>
+</footer>
+
+<div class="toast-container"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

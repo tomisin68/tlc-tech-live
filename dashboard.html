@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — LaunchPad</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <style>
+    /* Progress circle */
+    .progress-ring { transform: rotate(-90deg); }
+    .progress-ring-bg  { fill: none; stroke: var(--gray-100); stroke-width: 6; }
+    .progress-ring-fill { fill: none; stroke: var(--red); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 1s var(--ease); }
+    .ring-wrap { position: relative; display: inline-flex; }
+    .ring-val {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+    }
+    .ring-val-num { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--gray-900); }
+    .ring-val-lbl { font-size: .68rem; color: var(--gray-400); text-transform: uppercase; letter-spacing: .04em; }
+    /* Quick action button */
+    .quick-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 18px 14px; border-radius: var(--r-md);
+      background: var(--gray-50); border: 1.5px solid var(--gray-100);
+      cursor: pointer; transition: var(--t-fast); text-align: center; flex: 1;
+    }
+    .quick-btn:hover { border-color: var(--red); background: var(--red-subtle); }
+    .quick-btn-icon { font-size: 1.5rem; }
+    .quick-btn-label { font-size: .78rem; font-weight: 600; color: var(--gray-600); }
+    /* Member table row with avatar */
+    .member-avatar-sm {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--grad-red); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .78rem; flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+<div id="dashboard-page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="sidebar-logo">
+        <div class="sidebar-logo-icon">🚀</div>
+        Launch<span>Pad</span>
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <!-- ADMIN NAV -->
+      <div data-role-show="admin">
+        <div class="sidebar-section-label">Overview</div>
+        <div class="sidebar-link" data-panel="panel-overview">
+          <span class="sidebar-link-icon">📊</span>
+          <span class="sidebar-link-text">Dashboard</span>
+        </div>
+
+        <div class="sidebar-section-label">Members</div>
+        <div class="sidebar-link" data-panel="panel-members">
+          <span class="sidebar-link-icon">👥</span>
+          <span class="sidebar-link-text">All Members</span>
+        </div>
+        <div class="sidebar-link" data-panel="panel-applications">
+          <span class="sidebar-link-icon">📋</span>
+          <span class="sidebar-link-text">Applications</span>
+          <span class="sidebar-link-badge">2</span>
+        </div>
+
+        <div class="sidebar-section-label">Finance</div>
+        <div class="sidebar-link" data-panel="panel-funding">
+          <span class="sidebar-link-icon">💰</span>
+          <span class="sidebar-link-text">Fund Requests</span>
+          <span class="sidebar-link-badge">2</span>
+        </div>
+        <div class="sidebar-link" data-panel="panel-analytics">
+          <span class="sidebar-link-icon">📈</span>
+          <span class="sidebar-link-text">Analytics</span>
+        </div>
+
+        <div class="sidebar-section-label">System</div>
+        <div class="sidebar-link" data-panel="panel-admin-notifs">
+          <span class="sidebar-link-icon">🔔</span>
+          <span class="sidebar-link-text">Notifications</span>
+          <span class="sidebar-link-badge">2</span>
+        </div>
+        <div class="sidebar-link" data-panel="panel-settings">
+          <span class="sidebar-link-icon">⚙️</span>
+          <span class="sidebar-link-text">Settings</span>
+        </div>
+      </div>
+
+      <!-- MEMBER NAV -->
+      <div data-role-show="member">
+        <div class="sidebar-section-label">My Space</div>
+        <div class="sidebar-link" data-panel="panel-my-dashboard">
+          <span class="sidebar-link-icon">⚡</span>
+          <span class="sidebar-link-text">My Dashboard</span>
+        </div>
+        <div class="sidebar-link" data-panel="panel-my-progress">
+          <span class="sidebar-link-icon">📈</span>
+          <span class="sidebar-link-text">My Progress</span>
+        </div>
+
+        <div class="sidebar-section-label">Products</div>
+        <div class="sidebar-link" data-panel="panel-my-products">
+          <span class="sidebar-link-icon">🛠</span>
+          <span class="sidebar-link-text">My Products</span>
+        </div>
+
+        <div class="sidebar-section-label">Finance</div>
+        <div class="sidebar-link" data-panel="panel-my-funds">
+          <span class="sidebar-link-icon">💰</span>
+          <span class="sidebar-link-text">My Funding</span>
+        </div>
+        <div class="sidebar-link" data-panel="panel-request-fund">
+          <span class="sidebar-link-icon">📤</span>
+          <span class="sidebar-link-text">Request Funds</span>
+        </div>
+
+        <div class="sidebar-section-label">Reports</div>
+        <div class="sidebar-link" data-panel="panel-submit-progress">
+          <span class="sidebar-link-icon">📝</span>
+          <span class="sidebar-link-text">Submit Update</span>
+        </div>
+        <div class="sidebar-link" data-panel="panel-member-notifs">
+          <span class="sidebar-link-icon">🔔</span>
+          <span class="sidebar-link-text">Notifications</span>
+          <span class="sidebar-link-badge">1</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Footer -->
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar" data-user-avatar>U</div>
+        <div>
+          <div class="sidebar-user-name" data-user-name>Loading…</div>
+          <div class="sidebar-user-role" data-user-role>Member</div>
+        </div>
+      </div>
+      <div class="sidebar-logout" data-logout>
+        <span>🚪</span> Sign Out
+      </div>
+    </div>
+  </aside>
+
+  <!-- SIDEBAR TOGGLE (mobile) -->
+  <button class="sidebar-toggle-btn" id="sidebar-toggle">☰</button>
+  <div class="sidebar-overlay hidden" id="sidebar-overlay"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="dash-main">
+
+    <!-- Top bar -->
+    <div class="dash-topbar">
+      <div class="dash-topbar-title" data-topbar-title>Dashboard</div>
+      <div class="dash-topbar-right">
+        <a href="index.html" class="btn btn-dark btn-sm">← Public Site</a>
+        <button class="notif-btn">
+          🔔 <span class="notif-dot"></span>
+        </button>
+        <div class="nav-avatar" data-user-avatar>U</div>
+      </div>
+    </div>
+
+    <!-- DASH CONTENT -->
+    <div class="dash-content">
+
+      <!-- ===== ADMIN: OVERVIEW ===== -->
+      <div id="panel-overview" class="dash-panel">
+        <div style="margin-bottom:24px">
+          <h2 style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:var(--gray-900)">Good morning, Admin 👋</h2>
+          <p style="color:var(--gray-400);font-size:.88rem;margin-top:4px">Here's what's happening across the platform today.</p>
+        </div>
+
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="stat-card-icon red">👥</div>
+            <div class="stat-card-val">120</div>
+            <div class="stat-card-lbl">Total Members</div>
+            <div class="stat-card-change up">↑ +8 this month</div>
+            <div class="stat-card-bar"><div class="stat-card-bar-fill" data-width="72%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon green">💰</div>
+            <div class="stat-card-val">₦4.2M</div>
+            <div class="stat-card-lbl">Total Funds Distributed</div>
+            <div class="stat-card-change up">↑ ₦420k this month</div>
+            <div class="stat-card-bar"><div class="stat-card-bar-fill" data-width="85%" style="background:linear-gradient(90deg,#10B981,#059669)"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon blue">🛠</div>
+            <div class="stat-card-val">48</div>
+            <div class="stat-card-lbl">Products Launched</div>
+            <div class="stat-card-change up">↑ +3 this month</div>
+            <div class="stat-card-bar"><div class="stat-card-bar-fill" data-width="58%" style="background:linear-gradient(90deg,#3B82F6,#2563EB)"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon yellow">📋</div>
+            <div class="stat-card-val">6</div>
+            <div class="stat-card-lbl">Pending Requests</div>
+            <div class="stat-card-change down">2 funding · 4 applications</div>
+            <div class="stat-card-bar"><div class="stat-card-bar-fill" data-width="30%" style="background:linear-gradient(90deg,#F59E0B,#D97706)"></div></div>
+          </div>
+        </div>
+
+        <div class="dash-grid-2-1">
+          <!-- Chart -->
+          <div class="chart-container">
+            <div class="chart-header">
+              <div class="chart-title">Platform Revenue Growth</div>
+              <div style="display:flex;gap:8px">
+                <span class="badge badge-green">↑ +33% MoM</span>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="revenue-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Activity -->
+          <div class="dash-card">
+            <h3>Recent Activity</h3>
+            <div id="admin-activity"></div>
+          </div>
+        </div>
+
+        <div class="dash-grid-1-2">
+          <!-- Members -->
+          <div class="dash-card">
+            <h3>Active Members</h3>
+            <div id="admin-members-list"></div>
+          </div>
+
+          <!-- Quick stats -->
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div class="dash-card">
+              <h3>Fund Overview</h3>
+              <div style="display:flex;align-items:center;gap:24px">
+                <div class="ring-wrap">
+                  <svg width="100" height="100" class="progress-ring">
+                    <circle class="progress-ring-bg" cx="50" cy="50" r="42"/>
+                    <circle class="progress-ring-fill" cx="50" cy="50" r="42" id="fund-ring"
+                      stroke-dasharray="263.9"
+                      stroke-dashoffset="63.4"/>
+                  </svg>
+                  <div class="ring-val">
+                    <div class="ring-val-num">76%</div>
+                    <div class="ring-val-lbl">Utilized</div>
+                  </div>
+                </div>
+                <div style="flex:1">
+                  <div class="progress-bar-wrap">
+                    <div class="progress-bar-label">Allocated <span>₦4.2M</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="76%"></div></div>
+                  </div>
+                  <div class="progress-bar-wrap" style="margin-top:12px">
+                    <div class="progress-bar-label">Released <span>₦3.2M</span></div>
+                    <div class="progress-bar"><div class="progress-fill green" data-width="62%"></div></div>
+                  </div>
+                  <div class="progress-bar-wrap" style="margin-top:12px">
+                    <div class="progress-bar-label">Pending <span>₦1.0M</span></div>
+                    <div class="progress-bar"><div class="progress-fill yellow" data-width="24%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dash-card">
+              <h3>Quick Actions</h3>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <div class="quick-btn" onclick="document.querySelector('[data-panel=panel-applications]').click()">
+                  <div class="quick-btn-icon">📋</div>
+                  <div class="quick-btn-label">Review Apps</div>
+                </div>
+                <div class="quick-btn" onclick="document.querySelector('[data-panel=panel-funding]').click()">
+                  <div class="quick-btn-icon">💸</div>
+                  <div class="quick-btn-label">Fund Requests</div>
+                </div>
+                <div class="quick-btn" onclick="document.querySelector('[data-panel=panel-analytics]').click()">
+                  <div class="quick-btn-icon">📊</div>
+                  <div class="quick-btn-label">Analytics</div>
+                </div>
+                <div class="quick-btn" onclick="window.open('index.html','_blank')">
+                  <div class="quick-btn-icon">🌐</div>
+                  <div class="quick-btn-label">View Site</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ADMIN: FUND REQUESTS ===== -->
+      <div id="panel-funding" class="dash-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--gray-900)">Fund Requests</h2>
+            <p style="color:var(--gray-400);font-size:.85rem;margin-top:4px">Review and release funding in stages. Each stage requires verified proof.</p>
+          </div>
+          <span class="badge badge-yellow">2 Pending</span>
+        </div>
+
+        <div class="dash-table-wrap">
+          <div class="dash-table-head">
+            <h3>All Requests</h3>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Member</th><th>Amount</th><th>Stage</th>
+                  <th>Purpose</th><th>Date</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="fund-requests-table"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Fund Policy Note -->
+        <div style="background:rgba(232,25,44,.04);border:1px solid rgba(232,25,44,.15);border-radius:var(--r-md);padding:18px 20px">
+          <div style="font-weight:700;font-size:.9rem;color:var(--gray-800);margin-bottom:6px">📌 Fund Release Policy</div>
+          <p style="font-size:.83rem;color:var(--gray-500);line-height:1.7">
+            Funds are released in 3 stages. Each stage requires proof of the previous milestone (uploaded by member). Admin must verify proof before approving the next stage. <strong>Never release without verifying attached proof files.</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- ===== ADMIN: APPLICATIONS ===== -->
+      <div id="panel-applications" class="dash-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--gray-900)">Member Applications</h2>
+            <p style="color:var(--gray-400);font-size:.85rem;margin-top:4px">Review and accept or reject membership applications.</p>
+          </div>
+          <span class="badge badge-yellow">2 Pending</span>
+        </div>
+
+        <div class="dash-table-wrap">
+          <div class="dash-table-head"><h3>All Applications</h3></div>
+          <div style="overflow-x:auto">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Name</th><th>Email</th><th>Skill</th>
+                  <th>Experience</th><th>Date</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="applications-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ADMIN: MEMBERS ===== -->
+      <div id="panel-members" class="dash-panel">
+        <div style="margin-bottom:24px">
+          <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--gray-900)">All Members</h2>
+          <p style="color:var(--gray-400);font-size:.85rem;margin-top:4px">Overview of all active and pending members.</p>
+        </div>
+        <div class="dash-grid-3">
+          <div class="stat-card"><div class="stat-card-icon green">✅</div><div class="stat-card-val">98</div><div class="stat-card-lbl">Active</div></div>
+          <div class="stat-card"><div class="stat-card-icon yellow">⏳</div><div class="stat-card-val">14</div><div class="stat-card-lbl">Pending Review</div></div>
+          <div class="stat-card"><div class="stat-card-icon red">🎓</div><div class="stat-card-val">8</div><div class="stat-card-lbl">Graduated</div></div>
+        </div>
+        <div class="dash-table-wrap" style="margin-top:24px">
+          <div class="dash-table-head">
+            <h3>Member Directory</h3>
+            <input type="search" placeholder="Search members…" style="padding:8px 14px;border:1.5px solid var(--gray-200);border-radius:var(--r-full);font-size:.82rem;outline:none;width:220px" oninput="filterMembers(this.value)">
+          </div>
+          <div style="overflow-x:auto">
+            <table class="dash-table" id="members-full-table">
+              <thead><tr><th>Member</th><th>Skill</th><th>Projects</th><th>Revenue</th><th>Fund Allocated</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="members-full-tbody">
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:10px"><div class="member-avatar-sm">DO</div><div><div style="font-weight:600">David Okafor</div><div style="font-size:.76rem;color:var(--gray-400)">david@launchpad.com</div></div></div></td>
+                  <td>Product Design</td><td>5</td><td style="color:var(--red);font-weight:600">₦280,000</td>
+                  <td>₦50,000</td><td><span class="badge badge-green">Active</span></td>
+                  <td><button class="tbl-btn tbl-btn-view" onclick="showToast('Member profile opened','info')">View</button></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:10px"><div class="member-avatar-sm" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9)">AN</div><div><div style="font-weight:600">Amara Nwosu</div><div style="font-size:.76rem;color:var(--gray-400)">amara@launchpad.com</div></div></div></td>
+                  <td>Web Development</td><td>3</td><td style="color:var(--red);font-weight:600">₦120,000</td>
+                  <td>₦30,000</td><td><span class="badge badge-green">Active</span></td>
+                  <td><button class="tbl-btn tbl-btn-view" onclick="showToast('Member profile opened','info')">View</button></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:10px"><div class="member-avatar-sm" style="background:linear-gradient(135deg,#10B981,#059669)">CE</div><div><div style="font-weight:600">Chidi Eze</div><div style="font-size:.76rem;color:var(--gray-400)">chidi@launchpad.com</div></div></div></td>
+                  <td>Digital Marketing</td><td>4</td><td style="color:var(--red);font-weight:600">₦190,000</td>
+                  <td>₦45,000</td><td><span class="badge badge-green">Active</span></td>
+                  <td><button class="tbl-btn tbl-btn-view" onclick="showToast('Member profile opened','info')">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ADMIN: ANALYTICS ===== -->
+      <div id="panel-analytics" class="dash-panel">
+        <div style="margin-bottom:24px">
+          <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--gray-900)">Analytics & Reports</h2>
+          <p style="color:var(--gray-400);font-size:.85rem;margin-top:4px">Platform-wide performance metrics and trends.</p>
+        </div>
+        <div class="stat-cards">
+          <div class="stat-card"><div class="stat-card-icon red">📈</div><div class="stat-card-val">+540%</div><div class="stat-card-lbl">Avg Member Revenue Growth</div></div>
+          <div class="stat-card"><div class="stat-card-icon green">🏆</div><div class="stat-card-val">95%</div><div class="stat-card-lbl">Success Rate</div></div>
+          <div class="stat-card"><div class="stat-card-icon blue">⭐</div><div class="stat-card-val">4.8/5</div><div class="stat-card-lbl">Member Satisfaction</div></div>
+          <div class="stat-card"><div class="stat-card-icon purple">⚡</div><div class="stat-card-val">14mo</div><div class="stat-card-lbl">Avg Breakeven Time</div></div>
+        </div>
+        <div class="chart-container" style="margin-top:24px">
+          <div class="chart-header">
+            <div class="chart-title">Revenue Growth — All Members Combined</div>
+            <span class="badge badge-red">Live Data</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="revenue-chart-2"></canvas></div>
+        </div>
+        <div class="dash-grid-2">
+          <div class="dash-card">
+            <h3>Top Skills</h3>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div class="progress-bar-wrap"><div class="progress-bar-label">Web Development <span>34%</span></div><div class="progress-bar"><div class="progress-fill blue" data-width="34%"></div></div></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-label">Product Design <span>28%</span></div><div class="progress-bar"><div class="progress-fill" data-width="28%"></div></div></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-label">Digital Marketing <span>22%</span></div><div class="progress-bar"><div class="progress-fill yellow" data-width="22%"></div></div></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-label">Mobile Development <span>16%</span></div><div class="progress-bar"><div class="progress-fill green" data-width="16%"></div></div></div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <h3>Fund Efficiency</h3>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div class="progress-bar-wrap"><div class="progress-bar-label">Stage 1 Released <span>100%</span></div><div class="progress-bar"><div class="progress-fill green" data-width="100%"></div></div></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-label">Stage 2 Released <span>78%</span></div><div class="progress-bar"><div class="progress-fill" data-width="78%"></div></div></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-label">Stage 3 Released <span>45%</span></div><div class="progress-bar"><div class="progress-fill yellow" data-width="45%"></div></div></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-label">ROI Positive <span>92%</span></div><div class="progress-bar"><div class="progress-fill blue" data-width="92%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ADMIN: NOTIFICATIONS ===== -->
+      <div id="panel-admin-notifs" class="dash-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--gray-900)">Notifications</h2>
+            <p style="color:var(--gray-400);font-size:.85rem;margin-top:4px">Stay on top of platform activity.</p>
+          </div>
+          <button class="btn btn-dark btn-sm" onclick="showToast('All marked as read','success')">Mark all read</button>
+        </div>
+        <div class="notif-list" id="admin-notifs"></div>
+      </div>
+
+      <!-- ===== ADMIN: SETTINGS ===== -->
+      <div id="panel-settings" class="dash-panel">
+        <div style="margin-bottom:24px">
+          <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--gray-900)">Settings</h2>
+          <p style="color:var(--gray-400);font-size:.85rem;margin-top:4px">Manage platform settings and configurations.</p>
+        </div>
+        <div class="dash-grid-2">
+          <div class="dash-card">
+            <h3>Platform Settings</h3>
+            <div class="form-group"><label class="form-label">Platform Name</label><input class="form-control" value="LaunchPad" type="text"></div>
+            <div class="form-group"><label class="form-label">Max Fund per Member</label><input class="form-control" value="₦50,000" type="text"></div>
+            <div class="form-group"><label class="form-label">Review Period (days)</label><input class="form-control" value="3" type="number"></div>
+            <button class="btn btn-primary" onclick="showToast('Settings saved!','success')">Save Changes</button>
+          </div>
+          <div class="dash-card">
+            <h3>Admin Profile</h3>
+            <div class="form-group"><label class="form-label">Name</label><input class="form-control" value="Sarah Mitchell" type="text"></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-control" value="admin@launchpad.com" type="email"></div>
+            <div class="form-group"><label class="form-label">New Password</label><input class="form-control" type="password" placeholder="Leave blank to keep current"></div>
+            <button class="btn btn-primary" onclick="showToast('Profile updated!','success')">Update Profile</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MEMBER: MY DASHBOARD ===== -->
+      <div id="panel-my-dashboard" class="dash-panel">
+        <div style="margin-bottom:24px">
+          <h2 style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:var(--gray-900)">Welcome back 👋 <span data-user-name></span></h2>
+          <p style="color:var(--gray-400);font-size:.88rem;margin-top:4px">Here's your growth snapshot.</p>
+        </div>
+
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="stat-card-icon red">🛠</div>
+            <div class="stat-card-val">5</div>
+            <div class="stat-card-lbl">Projects Completed</div>
+            <div class="stat-card-change up">↑ +1 this month</div>
+            <div class="stat-card-bar"><div class="stat-card-bar-fill" data-width="50%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon green">💵</div>
+            <div class="stat-card-val">₦280k</div>
+            <div class="stat-card-lbl">Revenue Generated</div>
+            <div class="stat-card-change up">↑ +₦40k this month</div>
+            <div class="stat-card-bar"><div class="stat-card-bar-fill" data-width="56%" style="background:linear-gradient(90deg,#10B981,#059669)"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon blue">🎓</div>
+            <div class="stat-card-val">8</div>
+            <div class="stat-card-lbl">Skills Learned</div>
+            <div class="stat-card-change up">↑ +2 this quarter</div>
+            <div class="stat-card-bar"><div class="stat-card-bar-fill" data-width="67%" style="background:linear-gradient(90deg,#3B82F6,#2563EB)"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon yellow">💰</div>
+            <div class="stat-card-val">₦35k</div>
+            <div class="stat-card-lbl">Funds Released</div>
+            <div class="stat-card-change up">Stage 1 &amp; 2 released</div>
+            <div class="stat-card-bar"><div class="stat-card-bar-fill" data-width="70%" style="background:linear-gradient(90deg,#F59E0B,#D97706)"></div></div>
+          </div>
+        </div>
+
+        <div class="dash-grid-2">
+          <div class="dash-card">
+            <h3>My Progress Overview</h3>
+            <div id="member-progress-bars"></div>
+          </div>
+          <div class="dash-card">
+            <h3>Recent Notifications</h3>
+            <div id="member-notifs-preview"></div>
+          </div>
+        </div>
+
+        <div class="dash-grid-3" style="margin-top:24px">
+          <div class="quick-btn" style="padding:22px 16px" onclick="document.querySelector('[data-panel=panel-submit-progress]').click()">
+            <div class="quick-btn-icon">📝</div>
+            <div class="quick-btn-label">Submit Weekly Update</div>
+          </div>
+          <div class="quick-btn" style="padding:22px 16px" onclick="document.querySelector('[data-panel=panel-request-fund]').click()">
+            <div class="quick-btn-icon">💸</div>
+            <div class="quick-btn-label">Request Funding</div>
+          </div>
+          <div class="quick-btn" style="padding:22px 16px" onclick="window.open('products.html','_blank')">
+            <div class="quick-btn-icon">🛠</div>
+            <div class="quick-btn-label">View My Products</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MEMBER: MY PROGRESS ===== -->
+      <div id="panel-my-progress" class="dash-panel">
+        <div style="margin-bottom:24px">
+          <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--gray-900)">My Progress</h2>
+          <p style="color:var(--gray-400);font-size:.85rem;margin-top:4px">Track your growth across all metrics.</p>
+        </div>
+        <div class="dash-grid-2">
+          <div class="dash-card">
+            <h3>Growth Metrics</h3>
+            <div id="member-progress-bars"></div>
+          </div>
+          <div class="dash-card">
+            <h3>Progress History</h3>
+            <div class="timeline" style="padding-left:24px">
+              <div class="timeline-item">
+                <div class="timeline-dot green"></div>
+                <div class="timeline-title">Week 16 Update Submitted</div>
+                <div class="timeline-time">2 days ago</div>
+                <div class="timeline-desc">Completed TaskFlow Pro v2.0, added 12 new customers</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot green"></div>
+                <div class="timeline-title">Stage 2 Funds Released</div>
+                <div class="timeline-time">1 week ago</div>
+                <div class="timeline-desc">₦15,000 released after MVP proof approved</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot blue"></div>
+                <div class="timeline-title">Week 12 Update</div>
+                <div class="timeline-time">3 weeks ago</div>
+                <div class="timeline-desc">First 10 paying customers onboarded</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot red"></div>
+                <div class="timeline-title">Stage 1 Funds Released</div>
+                <div class="timeline-time">2 months ago</div>
+                <div class="timeline-desc">₦20,000 released after onboarding completion</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MEMBER: MY PRODUCTS ===== -->
+      <div id="panel-my-products" class="dash-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--gray-900)">My Products</h2>
+            <p style="color:var(--gray-400);font-size:.85rem;margin-top:4px">Products you've built within LaunchPad.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="showToast('Feature coming soon!','info')">+ Add Product</button>
+        </div>
+        <div class="product-grid">
+          <div class="card product-card">
+            <div class="product-card-img-wrap">
+              <img class="product-card-img" src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80" alt="TaskFlow">
+              <div class="product-status"><span class="badge badge-green">✓ Live</span></div>
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">TaskFlow Pro</div>
+              <p class="product-desc">Project management tool with AI-powered insights.</p>
+              <div class="product-footer">
+                <div class="product-price">₦15,000/mo</div>
+                <span class="badge badge-green">124 users</span>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--gray-200);min-height:200px;cursor:pointer;border-radius:var(--r-lg);transition:var(--t-fast)" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='var(--gray-200)'" onclick="showToast('Feature coming soon!','info')">
+            <div style="font-size:2.5rem;margin-bottom:12px">➕</div>
+            <div style="font-weight:600;color:var(--gray-600)">Add New Product</div>
+            <div style="font-size:.82rem;color:var(--gray-400);margin-top:6px">Submit your next product for review</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MEMBER: MY FUNDING ===== -->
+      <div id="panel-my-funds" class="dash-panel">
+        <div style="margin-bottom:24px">
+          <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--gray-900)">My Funding</h2>
+          <p style="color:var(--gray-400);font-size:.85rem;margin-top:4px">Track your allocated and released funds.</p>
+        </div>
+        <div class="dash-grid-2">
+          <div>
+            <div class="stat-cards" style="grid-template-columns:1fr 1fr;margin-bottom:24px">
+              <div class="stat-card"><div class="stat-card-icon green">💰</div><div class="stat-card-val">₦50k</div><div class="stat-card-lbl">Total Approved</div></div>
+              <div class="stat-card"><div class="stat-card-icon blue">✅</div><div class="stat-card-val">₦35k</div><div class="stat-card-lbl">Released So Far</div></div>
+              <div class="stat-card"><div class="stat-card-icon yellow">⏳</div><div class="stat-card-val">₦15k</div><div class="stat-card-lbl">Pending Release</div></div>
+              <div class="stat-card"><div class="stat-card-icon red">📊</div><div class="stat-card-val">70%</div><div class="stat-card-lbl">Utilisation Rate</div></div>
+            </div>
+            <div class="dash-card">
+              <h3>Fund Utilisation</h3>
+              <div style="display:flex;gap:20px;align-items:center;margin-bottom:16px">
+                <div class="ring-wrap">
+                  <svg width="90" height="90" class="progress-ring">
+                    <circle class="progress-ring-bg" cx="45" cy="45" r="37"/>
+                    <circle class="progress-ring-fill" cx="45" cy="45" r="37" stroke-dasharray="232.5" stroke-dashoffset="69.7"/>
+                  </svg>
+                  <div class="ring-val"><div class="ring-val-num" style="font-size:1.1rem">70%</div><div class="ring-val-lbl">Used</div></div>
+                </div>
+                <div style="flex:1">
+                  <p style="font-size:.85rem;color:var(--gray-500);line-height:1.7">You've utilized ₦35,000 out of ₦50,000 approved. Stage 3 (₦15,000) will be released after you submit proof of Stage 2 completion.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <h3>Funding Stages</h3>
+            <div id="member-fund-stages"></div>
+            <div style="margin-top:20px;padding:14px 16px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.2);border-radius:var(--r-md)">
+              <div style="font-size:.82rem;font-weight:600;color:#D97706;margin-bottom:4px">⏳ Stage 3 Requires:</div>
+              <ul style="font-size:.8rem;color:var(--gray-600);padding-left:16px;line-height:2">
+                <li>Proof of Stage 2 completion</li>
+                <li>Revenue receipts / customer evidence</li>
+                <li>Updated progress report</li>
+              </ul>
+              <button class="btn btn-primary btn-sm" style="margin-top:12px;width:100%" onclick="document.querySelector('[data-panel=panel-request-fund]').click()">Request Stage 3 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MEMBER: REQUEST FUNDS ===== -->
+      <div id="panel-request-fund" class="dash-panel">
+        <div style="margin-bottom:24px">
+          <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--gray-900)">Request Funding</h2>
+          <p style="color:var(--gray-400);font-size:.85rem;margin-top:4px">Submit a funding request for admin review. Include proof of your previous milestone.</p>
+        </div>
+        <div class="dash-grid-1-2">
+          <div style="background:var(--gray-50);border:1px solid var(--gray-100);border-radius:var(--r-lg);padding:28px">
+            <h3 style="font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--gray-900);margin-bottom:16px">📋 Requirements</h3>
+            <div class="timeline" style="padding-left:24px">
+              <div class="timeline-item">
+                <div class="timeline-dot green"></div>
+                <div class="timeline-title">Stage 1 — ₦20,000</div>
+                <div class="timeline-desc">Released upon joining and completing onboarding. ✅ Done</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot green"></div>
+                <div class="timeline-title">Stage 2 — ₦15,000</div>
+                <div class="timeline-desc">Released after MVP is built and proof submitted. ✅ Done</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot red"></div>
+                <div class="timeline-title">Stage 3 — ₦15,000</div>
+                <div class="timeline-desc">Released after first revenue is earned and proof uploaded. ⏳ Request below</div>
+              </div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <h3>Submit Funding Request</h3>
+            <form id="fund-request-form">
+              <div class="form-group">
+                <label class="form-label">Funding Stage</label>
+                <select class="form-control">
+                  <option>Stage 3 — ₦15,000 (Final)</option>
+                  <option>Emergency Supplement</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Purpose / Use of Funds</label>
+                <textarea class="form-control" placeholder="Describe exactly how you'll use this funding…"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Proof of Previous Milestone</label>
+                <div class="upload-area">
+                  <div class="upload-icon">📎</div>
+                  <div class="upload-title">Drop files here or click to upload</div>
+                  <div class="upload-hint">Receipts, screenshots, invoices — PDF, JPG, PNG accepted</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Revenue Evidence (optional)</label>
+                <input class="form-control" type="text" placeholder="e.g. Paystack invoice #123456, ₦40,000">
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%">Submit Funding Request →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MEMBER: SUBMIT PROGRESS ===== -->
+      <div id="panel-submit-progress" class="dash-panel">
+        <div style="margin-bottom:24px">
+          <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--gray-900)">Submit Progress Update</h2>
+          <p style="color:var(--gray-400);font-size:.85rem;margin-top:4px">Keep your dashboard up to date. Admin reviews all updates.</p>
+        </div>
+        <div class="dash-grid-1-2">
+          <div style="background:var(--gray-50);border:1px solid var(--gray-100);border-radius:var(--r-lg);padding:28px">
+            <h3 style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:12px">Why updates matter</h3>
+            <p style="font-size:.85rem;color:var(--gray-500);line-height:1.7;margin-bottom:16px">
+              Regular updates trigger the next stage of funding review. Admins use your progress reports to verify milestones and release funds.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="notif-item"><div class="notif-icon success">📈</div><div><div class="notif-title">Week 16 Submitted</div><div class="notif-time">2 days ago</div></div></div>
+              <div class="notif-item"><div class="notif-icon success">📈</div><div><div class="notif-title">Week 12 Submitted</div><div class="notif-time">3 weeks ago</div></div></div>
+              <div class="notif-item"><div class="notif-icon success">📈</div><div><div class="notif-title">Week 8 Submitted</div><div class="notif-time">7 weeks ago</div></div></div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <h3>Weekly Update Form</h3>
+            <form id="progress-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Projects Completed</label>
+                  <input class="form-control" type="number" min="0" placeholder="0">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Revenue This Week (₦)</label>
+                  <input class="form-control" type="number" min="0" placeholder="0">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Skills Gained This Week</label>
+                <input class="form-control" type="text" placeholder="e.g. React Query, Paystack API, SEO basics">
+              </div>
+              <div class="form-group">
+                <label class="form-label">What did you accomplish?</label>
+                <textarea class="form-control" placeholder="Describe your wins, milestones, and what you shipped this week…"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Challenges / Blockers</label>
+                <textarea class="form-control" style="min-height:80px" placeholder="What slowed you down? Where do you need help?"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Proof of Work Upload</label>
+                <div class="upload-area">
+                  <div class="upload-icon">📸</div>
+                  <div class="upload-title">Upload screenshots, recordings, or documents</div>
+                  <div class="upload-hint">Shows admin what you actually built</div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%">Submit Weekly Update →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MEMBER: NOTIFICATIONS ===== -->
+      <div id="panel-member-notifs" class="dash-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--gray-900)">Notifications</h2>
+            <p style="color:var(--gray-400);font-size:.85rem;margin-top:4px">Updates from admin and the platform.</p>
+          </div>
+          <button class="btn btn-dark btn-sm" onclick="showToast('All marked as read','success')">Mark all read</button>
+        </div>
+        <div class="notif-list" id="member-notifs"></div>
+      </div>
+
+    </div><!-- end dash-content -->
+  </main>
+
+</div><!-- end dashboard-page -->
+
+<div class="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+// Filter members table
+function filterMembers(q) {
+  const rows = document.querySelectorAll('#members-full-tbody tr');
+  rows.forEach(r => {
+    r.style.display = r.textContent.toLowerCase().includes(q.toLowerCase()) ? '' : 'none';
+  });
+}
+// Duplicate revenue chart for analytics tab
+setTimeout(() => {
+  const c = document.getElementById('revenue-chart-2');
+  if (c && c.getContext) {
+    c.width = c.offsetWidth || 600; c.height = 220;
+    // reuse draw function
+    const origId = 'revenue-chart';
+    const oldCanvas = document.getElementById(origId);
+    if (oldCanvas) {
+      // Draw same chart on revenue-chart-2
+      const ctx = c.getContext('2d');
+      const months = ['Oct','Nov','Dec','Jan','Feb','Mar','Apr'];
+      const values = [42000,68000,95000,128000,185000,240000,310000];
+      const maxVal = Math.max(...values)*1.1;
+      const pad={top:20,right:20,bottom:36,left:56};
+      const w=c.width-pad.left-pad.right, h=c.height-pad.top-pad.bottom;
+      ctx.clearRect(0,0,c.width,c.height);
+      const grad=ctx.createLinearGradient(0,pad.top,0,pad.top+h);
+      grad.addColorStop(0,'rgba(232,25,44,0.25)'); grad.addColorStop(1,'rgba(232,25,44,0.01)');
+      const pts=values.map((v,i)=>({x:pad.left+(w/(values.length-1))*i,y:pad.top+h-(v/maxVal)*h}));
+      ctx.beginPath(); pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+      ctx.lineTo(pts[pts.length-1].x,pad.top+h); ctx.lineTo(pts[0].x,pad.top+h);
+      ctx.closePath(); ctx.fillStyle=grad; ctx.fill();
+      ctx.beginPath(); pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+      ctx.strokeStyle='#E8192C'; ctx.lineWidth=2.5; ctx.lineJoin='round'; ctx.stroke();
+      pts.forEach((p,i)=>{
+        ctx.beginPath(); ctx.arc(p.x,p.y,5,0,Math.PI*2);
+        ctx.fillStyle='#E8192C'; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke();
+        ctx.fillStyle='#555'; ctx.font='11px Inter,sans-serif'; ctx.textAlign='center';
+        ctx.fillText(months[i],p.x,pad.top+h+20);
+      });
+    }
+  }
+  // Copy member notifs to preview
+  const notifs = document.getElementById('member-notifs');
+  const preview = document.getElementById('member-notifs-preview');
+  if (notifs && preview) {
+    setTimeout(() => { preview.innerHTML = notifs.innerHTML; }, 600);
+  }
+}, 800);
+</script>
+</body>
+</html>
